@@ -1,0 +1,36 @@
+@model JsonManager.Web.Models.PlannedLiveStream
+@{
+    ViewData["Title"] = "Add Planned Live";
+}
+
+<h2 class="mb-3">Add Planned Live</h2>
+
+<form asp-action="CreatePlanned" method="post">
+    <div class="mb-3">
+        <label asp-for="TitleTr" class="form-label"></label>
+        <input asp-for="TitleTr" class="form-control" />
+        <span asp-validation-for="TitleTr" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TitleEn" class="form-label"></label>
+        <input asp-for="TitleEn" class="form-control" />
+        <span asp-validation-for="TitleEn" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VideoUrl" class="form-label"></label>
+        <input asp-for="VideoUrl" class="form-control" />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ScheduledTime" class="form-label"></label>
+        <input asp-for="ScheduledTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ScheduledTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="PlannedIndex" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

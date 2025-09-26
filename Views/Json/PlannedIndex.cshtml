@@ -1,0 +1,37 @@
+@model List<JsonManager.Web.Models.PlannedLiveStream>
+@{ ViewData["Title"] = "Planned Live Streams"; }
+
+<h2 class="mb-3">Planned Live Streams</h2>
+
+<p><a class="btn btn-success" asp-action="CreatePlanned">Add</a></p>
+
+@if (Model.Count == 0) {
+  <div class="alert alert-info">Planlanmış canlı yayın yok.</div>
+} else {
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th><th>TitleTr</th><th>TitleEn</th><th>VideoUrl</th><th>ScheduledTime</th><th style="width:200px"></th>
+    </tr>
+  </thead>
+  <tbody>
+@for (int i=0; i<Model.Count; i++) {
+  var p = Model[i];
+  <tr>
+    <td>@i</td>
+    <td>@p.TitleTr</td>
+    <td>@p.TitleEn</td>
+    <td>@p.VideoUrl</td>
+    <td>@p.ScheduledTime</td>
+    <td>
+      <a class="btn btn-primary me-2" asp-action="EditPlanned" asp-route-id="@i">Update</a>
+      <form asp-action="DeletePlanned" asp-route-id="@i" method="post" style="display:inline">
+        <button class="btn btn-danger" onclick="return confirm('Silinsin mi?')">Delete</button>
+      </form>
+    </td>
+  </tr>
+}
+  </tbody>
+</table>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a>

@@ -1,0 +1,14 @@
+@model JsonManager.Web.Models.PlannedLiveStream
+@{ ViewData["Title"] = "Edit Planned Live"; }
+
+<h2 class="mb-3">Edit Planned Live</h2>
+
+<form asp-action="EditPlanned" method="post">
+  <div class="mb-3"><label class="form-label">Title (TR)</label><input asp-for="TitleTr" class="form-control"/></div>
+  <div class="mb-3"><label class="form-label">Title (EN)</label><input asp-for="TitleEn" class="form-control"/></div>
+  <div class="mb-3"><label class="form-label">VideoUrl</label><input asp-for="VideoUrl" class="form-control"/></div>
+  <div class="mb-3"><label class="form-label">ScheduledTime</label><input asp-for="ScheduledTime" type="datetime-local" class="form-control"/></div>
+
+  <button class="btn btn-primary">Update</button>
+  <a asp-action="PlannedIndex" class="btn btn-secondary ms-2">Back</a>
+</form>

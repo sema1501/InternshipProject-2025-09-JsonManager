@@ -1,0 +1,54 @@
+@model JsonManager.Web.Models.JsonData
+@{
+    ViewData["Title"] = "Playlists";
+}
+
+<h2 class="mb-3">Playlists</h2>
+
+<p>
+    <a class="btn btn-success me-2" asp-action="CreatePlaylist">Add</a>
+    <a class="btn btn-outline-secondary me-2" asp-action="EditCurrent">Current</a>
+    <a class="btn btn-outline-secondary" asp-action="PlannedIndex">Planned</a>
+</p>
+
+@if (Model.Playlists == null || Model.Playlists.Count == 0) {
+    <div class="alert alert-info">
+        Henüz hiç playlist yok. "Add" butonu ile ekleyebilirsin.
+    </div>
+} else {
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th style="width:60px">#</th>
+                <th>PlaylistUrl</th>
+                <th>PlaylistNameTr</th>
+                <th>PlaylistNameEn</th>
+                <th style="width:200px"></th>
+            </tr>
+        </thead>
+        <tbody>
+        @for (int i = 0; i < Model.Playlists.Count; i++) {
+            var p = Model.Playlists[i];
+            <tr>
+                <td>@(i + 1)</td>
+                <td>@p.PlaylistUrl</td>
+                <td>@p.PlaylistNameTr</td>
+                <td>@p.PlaylistNameEn</td>
+                <td>
+                    <a class="btn btn-primary me-2"
+                       asp-action="EditPlaylist"
+                       asp-route-id="@i">Update</a>
+
+                    <form asp-action="DeletePlaylist" asp-route-id="@i"
+                          method="post" style="display:inline">
+                        <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('Silmek istediğinden emin misin?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

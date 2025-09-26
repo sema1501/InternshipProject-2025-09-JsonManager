@@ -1,0 +1,31 @@
+@model JsonManager.Web.Models.Playlist
+@{
+    ViewData["Title"] = "Add Playlist";
+}
+
+<h2 class="mb-3">Add Playlist</h2>
+
+<form asp-action="CreatePlaylist" method="post">
+    <div class="mb-3">
+        <label asp-for="PlaylistUrl" class="form-label"></label>
+        <input asp-for="PlaylistUrl" class="form-control" />
+        <span asp-validation-for="PlaylistUrl" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PlaylistNameTr" class="form-label"></label>
+        <input asp-for="PlaylistNameTr" class="form-control" />
+        <span asp-validation-for="PlaylistNameTr" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PlaylistNameEn" class="form-label"></label>
+        <input asp-for="PlaylistNameEn" class="form-control" />
+        <span asp-validation-for="PlaylistNameEn" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a class="btn btn-secondary ms-2" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

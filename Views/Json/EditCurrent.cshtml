@@ -1,0 +1,36 @@
+@model JsonManager.Web.Models.CurrentLiveStream
+@{
+    ViewData["Title"] = "Current Live Stream";
+}
+
+<h2 class="mb-3">Current Live Stream</h2>
+
+<form asp-action="EditCurrent" method="post">
+    <div class="mb-3">
+        <label asp-for="TitleTr" class="form-label"></label>
+        <input asp-for="TitleTr" class="form-control" />
+        <span asp-validation-for="TitleTr" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TitleEn" class="form-label"></label>
+        <input asp-for="TitleEn" class="form-control" />
+        <span asp-validation-for="TitleEn" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VideoUrl" class="form-label"></label>
+        <input asp-for="VideoUrl" class="form-control" />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label"></label>
+        <input asp-for="StartTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
